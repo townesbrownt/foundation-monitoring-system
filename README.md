@@ -2,6 +2,12 @@
 
 Senior design project at Texas State University (Ingram School of Engineering, January–December 2026), sponsored by **Stable Options LLC**. We built a wireless system that detects small movements in a home's slab foundation, with a design target of **1 mm accuracy**, and warns the homeowner before permanent damage occurs. Moderate foundation repairs average about $5,000, and major repairs can exceed $100,000.
 
+**Faculty Choice Award, Electrical Engineering (Senior Design Day, Fall 2026).** Ingram School of Engineering faculty vote for the projects they consider the best in each category.
+
+<img src="docs/faculty-choice-award.jpg" alt="Team E2.02 Ground Control holding their Faculty Choice awards with a member of the engineering faculty" width="640">
+
+*Left to right: Marcos Navarro, Anthony Cook, a member of the engineering faculty, Sofia Burgos, Townes Brown-Tomas. Photo: Ingram School of Engineering, Texas State University.*
+
 > [!IMPORTANT]
 > **This project is covered by an NDA and intellectual-property agreement with the sponsor.** How the system works (its sensing method, sensor selection, firmware, processing algorithms, schematics, PCB designs, CAD files and test data) belongs to the sponsor and cannot be published. That is why this repository has no code or design files.
 >
