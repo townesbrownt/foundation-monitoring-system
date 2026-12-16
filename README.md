@@ -4,9 +4,9 @@ Senior design project at Texas State University (Ingram School of Engineering, J
 
 **Faculty Choice Award, Electrical Engineering (Senior Design Day, Fall 2026).** Ingram School of Engineering faculty vote for the projects they consider the best in each category.
 
-<img src="docs/faculty-choice-award.jpg" alt="Team E2.02 Ground Control holding their Faculty Choice awards with a member of the engineering faculty" width="640">
+<img src="docs/faculty-choice-award.jpg" alt="Team E2.02 Ground Control holding their Faculty Choice awards with Dr. Barrett Bryant (Dean, College of Science and Engineering)" width="640">
 
-*Left to right: Marcos Navarro, Anthony Cook, a member of the engineering faculty, Sofia Burgos, Townes Brown-Tomas. Photo: Ingram School of Engineering, Texas State University.*
+*Left to right: Marcos Navarro, Anthony Cook, Dr. Barrett Bryant (Dean, College of Science and Engineering), Sofia Burgos, Townes Brown-Tomas. Photo: Ingram School of Engineering, Texas State University.*
 
 > [!IMPORTANT]
 > **This project is covered by an NDA and intellectual-property agreement with the sponsor.** How the system works (its sensing method, sensor selection, firmware, processing algorithms, schematics, PCB designs, CAD files and test data) belongs to the sponsor and cannot be published. That is why this repository has no code or design files.
