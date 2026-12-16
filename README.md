@@ -70,7 +70,6 @@ Testing a system meant to catch tiny foundation movements needs a known movement
 - **Requirements:**
   - Met: the 1 mm precision target (with qualifications noted at the review), the UI alert system and the test environment.
   - Not met: the machine-learning sensor-fusion requirement.
-- **Unit cost:** $721.63 (bill of materials).
 
 ## About the missing files
 
