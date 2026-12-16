@@ -1,28 +1,72 @@
-# Foundation Monitoring System — Senior Design
+# Foundation Monitoring System — Senior Design (Ground Control, E2.02)
 
-Texas State University Ingram School of Engineering, senior design (Jan.–Dec. 2026). A modular system that measures foundation movement with a design target of 1 mm accuracy. This repository is a public write-up only: source code and sponsor materials are not published.
+Senior design project at Texas State University (Ingram School of Engineering, January–December 2026), sponsored by **Stable Options LLC**. We built a wireless system that detects small movements in a home's slab foundation and warns the homeowner before permanent damage occurs. Moderate foundation repairs average about $5,000, and major repairs can exceed $100,000.
 
-<!-- TODO: photo of prototype units  ->  docs/images/prototype.jpg (only images cleared for public use) -->
+> **This repository is a write-up only.** Under the sponsor's IP agreement, the source code, data, sensor selection and sensing method are not public. Everything here is at the level of detail shown publicly at the design reviews and on Senior Design Day.
 
-## My role
+## The system
 
-- Led subsystem testing and data processing.
-- Developed the Python filtering and sensor-fusion pipeline that cleans CSV measurements from the microcontroller-based sensor modules.
-- Designed and 3D-printed the prototype units used to validate the concept (Fusion 360).
-- <!-- TODO: firmware / test fixture / noise work, if cleared for public mention -->
-
-## System overview
-
-<!-- TODO: high-level block diagram with no proprietary detail -->
-
-## Results
-
-<!-- TODO: only figures already shown publicly (e.g. senior design expo poster) -->
+- **Sensor nodes:** wireless nodes on a custom PCB with a microcontroller. They poll several sensing channels and tag every reading with validity flags instead of dropping bad samples.
+- **Hub:** a Raspberry Pi hub receives packaged telemetry over MQTT, checks it with checksums, and logs it.
+- **Processing:** sensor-specific filtering, data-quality screening and displacement estimation relative to a baseline. A machine-learning classifier detects movement.
+- **User interface:** a Home Assistant dashboard with color-coded nodes, displacement gauges and threshold alerts.
 
 ## Team
 
-<!-- TODO: teammates and roles -->
+| Member | Role |
+|---|---|
+| Marcos Navarro | Project manager (Design II); hardware and data acquisition |
+| **Townes Brown-Tomas** | **Test environment and data processing** |
+| Sofia Burgos | Hardware |
+| Anthony Cook | UI and data processing; project manager (Design I) |
 
-## Tools
+Faculty advisor: Mark Welker. The project continued the work of a previous team (E2.03, As Above, So Below).
 
-Python (pandas, NumPy), ESP32 / microcontroller sensor modules, Autodesk Fusion 360, 3D printing.
+## My work
+
+### Test environment: a ground-truth movement platform
+
+Testing a system meant to catch tiny foundation movements needs a known movement to compare against. I designed and built that reference:
+
+- **Platform:** a vertical lead screw driven by a stepper motor on a regulated 12 V supply, moving a sensor platform by controlled amounts.
+- **Control and logging:**
+  - PC test scripts send commands over USB serial.
+  - The controller publishes real-time position reports over MQTT to the Raspberry Pi hub, so reference position and sensor data land in the same log.
+  - An auto-cycle mode repeats a configurable profile for unattended long-duration tests.
+- **Test profiles:** a stationary baseline, stepped moves in both directions with holds between them, a slow continuous sweep, and a return to home.
+- **Verification:**
+  - Each requirement was checked against the controller log: baseline hold, stepped motion, continuous sweep and return to home.
+  - Carriage stopping positions were compared visually against reference marks.
+- **Prototype hardware:** designed in Fusion 360 and 3D-printed the prototype units used to validate the concept.
+
+### Data processing: filtering and evaluation (with Anthony Cook)
+
+- **Python pipeline:**
+  - cleans the CSV measurements from the sensor nodes
+  - screens spikes and invalid readings before smoothing
+  - applies filters tuned to each sensor's behavior
+  - pairs filtered readings to estimate displacement relative to a baseline
+- **Evaluation:** filters were scored separately on stationary holds (variation) and on platform movement (response), so a filter that smooths away real movement shows up as a failure.
+- **Results** (presented as relative values at the final design review):
+
+| Metric | Result |
+|---|---:|
+| Median step amplitude retained after filtering | 99.91% |
+| Held-out position RMSE | 1.62% |
+
+- **Analysis tool:** I built a Streamlit workbench to analyze the multi-day test logs. A generalized version is public as [sensor-analysis-dashboard](https://github.com/townesbrownt/sensor-analysis-dashboard): drift, raw vs filtered, reference tracking with calibration/evaluation splits, and publication figure export.
+
+## Team results (final design review)
+
+- **Reliability:**
+  - A 117-hour continuous run logged about 92.9 million sensor reads.
+  - 99.98% of telemetry packets were accepted, with a 100% checksum pass rate and no broker dropouts.
+  - Credit: Marcos Navarro, data acquisition.
+- **Requirements:**
+  - Met: the precision target, the UI alert system and the test environment.
+  - Not met: the machine-learning sensor-fusion requirement.
+- **Unit cost:** $721.63 (bill of materials).
+
+## Skills
+
+Test fixture design (lead screw and stepper), embedded control and MQTT telemetry, Python data processing and filtering (pandas, NumPy), experiment design with held-out evaluation, Streamlit, Fusion 360 and 3D printing, team engineering with a sponsor.
