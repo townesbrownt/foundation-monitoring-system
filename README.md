@@ -1,6 +1,6 @@
 # Foundation Monitoring System — Senior Design (Ground Control, E2.02)
 
-Senior design project at Texas State University (Ingram School of Engineering, January–December 2026), sponsored by **Stable Options LLC**. We built a wireless system that detects small movements in a home's slab foundation and warns the homeowner before permanent damage occurs. Moderate foundation repairs average about $5,000, and major repairs can exceed $100,000.
+Senior design project at Texas State University (Ingram School of Engineering, January–December 2026), sponsored by **Stable Options LLC**. We built a wireless system that detects small movements in a home's slab foundation, with a design target of **1 mm accuracy**, and warns the homeowner before permanent damage occurs. Moderate foundation repairs average about $5,000, and major repairs can exceed $100,000.
 
 > [!IMPORTANT]
 > **This project is covered by an NDA and intellectual-property agreement with the sponsor.** How the system works (its sensing method, sensor selection, firmware, processing algorithms, schematics, PCB designs, CAD files and test data) belongs to the sponsor and cannot be published. That is why this repository has no code or design files.
@@ -33,13 +33,15 @@ Testing a system meant to catch tiny foundation movements needs a known movement
 
 - **Platform:** a vertical lead screw driven by a stepper motor on a regulated 12 V supply, moving a sensor platform by controlled amounts.
 - **Control and logging:**
-  - PC test scripts send commands over USB serial.
+  - I wrote the stepper controller firmware (ESP32-C6). PC test scripts send it commands over USB serial.
   - The controller publishes real-time position reports over MQTT to the Raspberry Pi hub, so reference position and sensor data land in the same log.
   - An auto-cycle mode repeats a configurable profile for unattended long-duration tests.
 - **Test profiles:** a stationary baseline, stepped moves in both directions with holds between them, a slow continuous sweep, and a return to home.
 - **Verification:**
   - Each requirement was checked against the controller log: baseline hold, stepped motion, continuous sweep and return to home.
   - Carriage stopping positions were compared visually against reference marks.
+- **Motor noise:** I traced noise in the sensor readings to the stepper motor's operation and reduced it by 59% and 78%, so the platform's own electrical noise doesn't contaminate the measurements it is meant to validate.
+- **Rig redesign:** the first platform was too large and heavy for the full sensor suite. I redesigned the modules into one unified platform with the units spaced further apart, closer to a real installation, without rebuilding the whole rig.
 - **Prototype hardware:** designed in Fusion 360 and 3D-printed the prototype units used to validate the concept.
 
 ### Data processing: filtering and evaluation (with Anthony Cook)
@@ -66,7 +68,7 @@ Testing a system meant to catch tiny foundation movements needs a known movement
   - 99.98% of telemetry packets were accepted, with a 100% checksum pass rate and no broker dropouts.
   - Credit: Marcos Navarro, data acquisition.
 - **Requirements:**
-  - Met: the precision target, the UI alert system and the test environment.
+  - Met: the 1 mm precision target (with qualifications noted at the review), the UI alert system and the test environment.
   - Not met: the machine-learning sensor-fusion requirement.
 - **Unit cost:** $721.63 (bill of materials).
 
@@ -76,4 +78,4 @@ The code and design files referred to above (test-platform firmware and scripts,
 
 ## Skills
 
-Test fixture design (lead screw and stepper), embedded control and MQTT telemetry, Python data processing and filtering (pandas, NumPy), experiment design with held-out evaluation, Streamlit, Fusion 360 and 3D printing, team engineering with a sponsor.
+Test fixture design (lead screw and stepper), ESP32 firmware and MQTT telemetry, noise troubleshooting, Python data processing and filtering (pandas, NumPy), experiment design with held-out evaluation, Streamlit, Fusion 360 and 3D printing, team engineering with a sponsor.
