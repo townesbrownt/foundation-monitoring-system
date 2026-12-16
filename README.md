@@ -2,7 +2,10 @@
 
 Senior design project at Texas State University (Ingram School of Engineering, January–December 2026), sponsored by **Stable Options LLC**. We built a wireless system that detects small movements in a home's slab foundation and warns the homeowner before permanent damage occurs. Moderate foundation repairs average about $5,000, and major repairs can exceed $100,000.
 
-> **This repository is a write-up only.** Under the sponsor's IP agreement, the source code, data, sensor selection and sensing method are not public. Everything here is at the level of detail shown publicly at the design reviews and on Senior Design Day.
+> [!IMPORTANT]
+> **This project is covered by an NDA and intellectual-property agreement with the sponsor.** How the system works (its sensing method, sensor selection, firmware, processing algorithms, schematics, PCB designs, CAD files and test data) belongs to the sponsor and cannot be published. That is why this repository has no code or design files.
+>
+> This README describes only what was presented publicly at the design reviews and on Senior Design Day, and my role on the team. Results are given at the level the team was permitted to disclose. Where the final design review listed a figure as "unable to disclose," it is left out here too.
 
 ## The system
 
@@ -66,6 +69,10 @@ Testing a system meant to catch tiny foundation movements needs a known movement
   - Met: the precision target, the UI alert system and the test environment.
   - Not met: the machine-learning sensor-fusion requirement.
 - **Unit cost:** $721.63 (bill of materials).
+
+## About the missing files
+
+The code and design files referred to above (test-platform firmware and scripts, filtering pipeline, hardware designs and data) exist but stay private under the sponsor's NDA/IP agreement. I'm happy to talk through my work at the level shown here, and in more depth where the agreement allows.
 
 ## Skills
 
