@@ -50,9 +50,9 @@ Testing a system meant to catch tiny foundation movements needs a known movement
 - **Rig redesign:** the first platform was too large and heavy for the full sensor suite. I redesigned the modules into one unified platform with the units spaced further apart, closer to a real installation, without rebuilding the whole rig.
 - **Prototype hardware:** designed in Fusion 360 and 3D-printed the prototype units used to validate the concept.
 
-### Data processing: filtering and evaluation (with Anthony Cook)
+### Data processing: filtering and evaluation
 
-- **Python pipeline:**
+- **Python pipeline:** I built it end to end. It:
   - cleans the CSV measurements from the sensor nodes
   - screens spikes and invalid readings before smoothing
   - applies filters tuned to each sensor's behavior
